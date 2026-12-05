@@ -1591,7 +1591,7 @@ document.addEventListener('click', e => {
   const admin = isAdmin(me);
   switch (t.dataset.act){
     case 'logout': embedApp = null; sessionStorage.removeItem(SS_ME); forgetLogin(); if (SSO_URL) ssoSignOut(); view = 'portal'; return render();
-    case 'embed-close': try { if (history.state && history.state.embed) history.replaceState(null, ''); } catch {} return embedClose();   // straight to the portal, not back through the app's own pages
+    case 'embed-close': try { if (history.state && history.state.embed) history.replaceState(null, ''); } catch {} view = 'portal'; q = ''; editPins = false; embedClose(); return scrollTo(0, 0);   // straight to the portal, not back through the app's own pages
     case 'profile': render(); return profileDlg();
     case 'go-portal': view = 'portal'; return render();
     case 'go-settings': if (admin){ view = 'settings'; render(); $('[role="tab"][aria-selected="true"]')?.focus(); } return;
